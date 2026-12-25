@@ -1,36 +1,20 @@
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import type { MetadataRoute } from 'next'
-import { siteUrl } from '@/lib/site.config'
+import { site } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
-type SitemapEntry = {
-  path: string
-  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
-  priority: number
+/** Every folder in public/ that holds a page, as '' or 'about-us/'. */
+export function pages(): string[] {
+  const all = readdirSync(join(process.cwd(), 'public'), { recursive: true }) as string[]
+  return all
+    .map((file) => file.replace(/\\/g, '/'))
+    .filter((file) => file === 'index.html' || file.endsWith('/index.html'))
+    .map((file) => file.slice(0, -'index.html'.length))
+    .sort()
 }
 
-/**
- * Route identifiers, written without a trailing slash. `siteUrl()` applies
- * the site's `trailingSlash` policy (and the GitHub Pages basePath) so every
- * `<loc>` is emitted in the exact shape the export serves — do NOT hand-write
- * the served shape here.
- */
-export const routes: readonly SitemapEntry[] = [
-  { path: '/', changeFrequency: 'weekly', priority: 1.0 },
-  { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.2 },
-  { path: '/cookie-policy', changeFrequency: 'yearly', priority: 0.2 },
-  { path: '/terms-of-service', changeFrequency: 'yearly', priority: 0.2 },
-  { path: '/donation-policy', changeFrequency: 'yearly', priority: 0.2 },
-  { path: '/vulnerability-disclosure-policy', changeFrequency: 'yearly', priority: 0.2 },
-  { path: '/security-acknowledgements', changeFrequency: 'monthly', priority: 0.2 },
-]
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
-  return routes.map((entry) => ({
-    url: siteUrl(entry.path),
-    lastModified: now,
-    changeFrequency: entry.changeFrequency,
-    priority: entry.priority,
-  }))
+  return pages().map((page) => ({ url: `${site.url}/${page}` }))
 }

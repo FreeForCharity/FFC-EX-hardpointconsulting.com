@@ -30,3 +30,5 @@ playwright-report
 .DS_Store
 *.pem
 DEPENDABOT.md
+# The old site as it was saved
+public/
