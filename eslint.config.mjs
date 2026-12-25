@@ -18,6 +18,7 @@ const eslintConfig = [
   ...compat.extends('plugin:prettier/recommended'),
   {
     ignores: [
+      'public/**',
       'node_modules/**',
       '.next/**',
       'out/**',

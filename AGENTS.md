@@ -1,3 +1,7 @@
+> **Read [README.md](./README.md) first.** This repository is a static copy of an old site: the pages
+> are the plain files in `public/`. Whatever this file says about components, `src/data`, policy pages
+> or the drift check describes the FFC template, and does not apply here.
+
 # AI Agent Instructions: FFC Footer-Only Template
 
 **Project:** FFC Footer-Only Template -- a focused Next.js template providing footer, policy pages, cookie compliance, analytics, and team display for nonprofit websites.
